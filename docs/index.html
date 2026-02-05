@@ -3,12 +3,75 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON DEFENDER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
 
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <div id="hud" class="hidden">
+                <div class="hud-item">
+                    <span class="label">SCORE</span>
+                    <span id="score-display">000000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">WAVE</span>
+                    <span id="wave-display">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">REPAIR [C]</span>
+                    <span id="repair-display">0</span>
+                </div>
+                <div class="hud-item health-container">
+                    <span class="label">INTEGRITY</span>
+                    <div id="health-bar-container">
+                        <div id="health-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="boss-hud" class="hidden">
+                <span class="label boss-label">WARNING: BOSS DETECTED</span>
+                <div id="boss-health-bar-container">
+                    <div id="boss-health-bar"></div>
+                </div>
+            </div>
+
+            <div id="upgrade-screen" class="screen hidden">
+                <h2 class="title" style="font-size: 3rem;">システム強化</h2>
+                <div id="upgrade-options">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <div id="start-screen" class="screen active">
+                <h1 class="title glow-text">NEON<br>DEFENDER</h1>
+                <p class="subtitle">Protect the Core System</p>
+                <button id="start-btn" class="glow-button">INITIALIZE SYSTEM</button>
+                <div class="controls-hint">
+                    <p>W A S D / ARROWS to Move</p>
+                    <p>SPACE / CLICK to Shoot</p>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="screen hidden">
+                <h1 class="title danger-text">SYSTEM FAILURE</h1>
+                <p class="final-score">FINAL SCORE: <span id="final-score-display">0</span></p>
+                <button id="restart-btn" class="glow-button">REBOOT SYSTEM</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 
 </html>

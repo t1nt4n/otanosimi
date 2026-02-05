@@ -1,0 +1,322 @@
+:root {
+    --bg-color: #050510;
+    --primary-color: #00f3ff;
+    --primary-glow: rgba(0, 243, 255, 0.6);
+    --secondary-color: #bc13fe;
+    --secondary-glow: rgba(188, 19, 254, 0.6);
+    --danger-color: #ff2a6d;
+    --danger-glow: rgba(255, 42, 109, 0.6);
+    --success-color: #00ff9d;
+    --success-glow: rgba(0, 255, 157, 0.6);
+    --text-color: #ffffff;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 5, 16, 0.85);
+    backdrop-filter: blur(5px);
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-heading);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.label {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+#score-display,
+#wave-display,
+#repair-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.health-container {
+    align-items: flex-end;
+}
+
+#health-bar-container {
+    width: 200px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 5px;
+    border: 1px solid var(--primary-color);
+    transform: skewX(-20deg);
+    overflow: hidden;
+}
+
+#health-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: width 0.2s ease;
+}
+
+/* Boss HUD */
+#boss-hud {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#boss-hud.hidden {
+    opacity: 0;
+}
+
+.boss-label {
+    color: var(--danger-color);
+    font-weight: 900;
+    animation: blink 1s infinite;
+    margin-bottom: 5px;
+}
+
+#boss-health-bar-container {
+    width: 100%;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--danger-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#boss-health-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--danger-color);
+    box-shadow: 0 0 15px var(--danger-glow);
+    transition: width 0.2s ease;
+}
+
+/* Upgrade Screen */
+#upgrade-options {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.upgrade-card {
+    background: rgba(0, 243, 255, 0.1);
+    border: 2px solid var(--primary-color);
+    padding: 20px;
+    width: 200px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+
+.upgrade-card:hover {
+    background: rgba(0, 243, 255, 0.3);
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.upgrade-card h3 {
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.upgrade-card p {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+.glow-text {
+    color: #fff;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px var(--primary-color),
+        0 0 40px var(--primary-color),
+        0 0 80px var(--primary-color);
+    animation: pulse 2s infinite;
+}
+
+.danger-text {
+    color: var(--danger-color);
+    text-shadow:
+        0 0 5px var(--danger-color),
+        0 0 20px var(--danger-color);
+}
+
+.glow-button {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #050510;
+    background: var(--primary-color);
+    border: none;
+    padding: 15px 40px;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.glow-button:hover {
+    background: #fff;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.controls-hint {
+    margin-top: 3rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .title {
+        font-size: 3rem;
+    }
+
+    #health-bar-container {
+        width: 100px;
+    }
+
+    #boss-hud {
+        width: 90%;
+    }
+
+    #upgrade-options {
+        flex-direction: column;
+    }
+}
